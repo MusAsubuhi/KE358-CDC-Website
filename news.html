@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+  KE358 LIKONI CDC WEBSITE
+  Phase 1 of 3 — Awareness & Information
+  Built: 2025
+
+  PHASE ROADMAP:
+  Phase 1 (current): Static informational site. Forms via Formspree.
+                     Newsletter via Mailchimp embed. Donations routed externally.
+  Phase 2 (next):    Add payment gateway (Pesapal/Flutterwave/Stripe).
+                     Live newsletter automation. CMS for news hub.
+  Phase 3 (future):  Full-stack rebuild with user accounts, donor dashboards,
+                     child progress reports, and admin panel.
+
+  Sections marked PHASE 2: are ready for payment integration.
+  Sections marked PHASE 3: are ready for account/dashboard features.
+
+  Church Partner: Deliverance Church International Likoni
+  Global Partner: Compassion International
+  Contact: info@ke358likoni.org
+
+  PHASE 1: News articles are hand-coded HTML. New articles require a developer.
+  PHASE 2: News hub will connect to a CMS (Netlify CMS / Sanity / WordPress headless)
+           so the CDC team can publish articles without touching code.
+  PHASE 3: Subscribers and account holders will receive personalized news digests
+           based on their interests and sponsorship.
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>News — KE358 Likoni CDC</title>
+<meta name="description" content="Stories, updates, and news from KE358 Likoni CDC, Deliverance Church International Likoni, and the wider Likoni community.">
+<link rel="icon" href="assets/images/favicon-ke358.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="navbar" id="site-navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <img src="assets/images/logo-ke358-likoni.png" alt="KE358 Likoni CDC logo" class="navbar-logo">
+      <div class="navbar-brand-text">
+        <span class="navbar-brand-title">KE358 Likoni CDC</span>
+        <span class="navbar-partner-line">A program of Deliverance Church International Likoni, in partnership with Compassion International</span>
+      </div>
+    </a>
+    <nav class="navbar-links" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="sponsor.html">Sponsor a Child</a>
+      <a href="donate.html">Donate</a>
+      <a href="involved.html">Get Involved</a>
+      <a href="news.html" class="is-active" aria-current="page">News</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="navbar-actions">
+      <div class="navbar-ctas">
+        <a href="sponsor.html" class="btn btn-primary">Sponsor a Child</a>
+        <a href="donate.html" class="btn btn-gold">Donate</a>
+      </div>
+      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-scrim" id="mobile-scrim"></div>
+<div class="mobile-overlay" id="mobile-nav">
+  <nav aria-label="Mobile">
+    <a href="index.html">Home</a>
+    <a href="sponsor.html">Sponsor a Child</a>
+    <a href="donate.html">Donate</a>
+    <a href="involved.html">Get Involved</a>
+    <a href="news.html">News</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="navbar-ctas">
+    <a href="sponsor.html" class="btn btn-primary">Sponsor a Child</a>
+    <a href="donate.html" class="btn btn-gold">Donate</a>
+  </div>
+</div>
+
+<main id="main-content">
+
+  <!-- HERO -->
+  <section style="background: var(--soft-grey); padding-top: calc(var(--navbar-height) + var(--space-xl));">
+    <div class="container reveal" style="max-width:720px;">
+      <p class="eyebrow">Community News</p>
+      <h1 style="font-size:var(--fs-2xl);">From the Heart of Likoni</h1>
+      <p class="lede">Stories, updates, and news from KE358 Likoni CDC, Deliverance Church International Likoni, and our wider community.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+
+      <!-- FILTER BAR -->
+      <div class="filter-bar reveal">
+        <button class="filter-pill is-active" data-filter="all">All</button>
+        <button class="filter-pill" data-filter="child-stories">Child Stories</button>
+        <button class="filter-pill" data-filter="health">Health &amp; Nutrition</button>
+        <button class="filter-pill" data-filter="education">Education</button>
+        <button class="filter-pill" data-filter="faith">Faith &amp; Spiritual Life</button>
+        <button class="filter-pill" data-filter="events">Events</button>
+        <button class="filter-pill" data-filter="community">Community News</button>
+      </div>
+
+      <!-- FEATURED ARTICLE -->
+      <article class="featured-article reveal" data-category="child-stories">
+        <div class="card-media">
+          <img src="assets/images/news-graduation-awards.jpg" alt="Amina in her new secondary school uniform on her first day at Likoni Girls Secondary School">
+        </div>
+        <div>
+          <span class="tag tag-story">Child Stories</span>
+          <h2 style="margin-top:var(--space-sm);">Amina's First Day of Secondary School</h2>
+          <p class="card-date">12 January 2026</p>
+          <p class="lede">After eight years at KE358 Likoni CDC, Amina walked through the gates of Likoni Girls Secondary School for the first time this month. Staff and sponsors from Deliverance Church International Likoni gathered to pray over her and the other graduating children before term began — a tradition that has marked the start of secondary school for KE358 children for over two decades.</p>
+          <a href="#" class="text-link">Read Story &rarr;</a>
+        </div>
+      </article>
+
+      <!-- NEWS GRID -->
+      <div class="card-grid cols-3 reveal">
+
+        <article class="news-card" data-category="health">
+          <div class="card-media"><img src="assets/images/news-feeding-program.jpg" alt="Health workers examining a child at the KE358 Likoni CDC community health day"></div>
+          <div class="card-body">
+            <span class="tag tag-update">Health &amp; Nutrition</span>
+            <h3 style="font-size:var(--fs-md);">KE358 Hosts Community Health Day for 200 Families</h3>
+            <p class="card-date">3 December 2025</p>
+            <p class="card-excerpt">In partnership with local health workers, KE358 Likoni CDC opened its compound for a free health day, screening 200 families from the surrounding community.</p>
+            <a href="#" class="card-link">Read Story &rarr;</a>
+          </div>
+        </article>
+
+        <article class="news-card" data-category="education">
+          <div class="card-media"><img src="assets/images/news-classroom-activity.jpg" alt="New classroom furniture arranged in a KE358 Likoni CDC classroom"></div>
+          <div class="card-body">
+            <span class="tag tag-update">Education</span>
+            <h3 style="font-size:var(--fs-md);">New Classroom Furniture Donated by Partners</h3>
+            <p class="card-date">20 November 2025</p>
+            <p class="card-excerpt">Thanks to a gift from a visiting partner church, KE358 Likoni CDC replaced worn desks and chairs across three classrooms this term.</p>
+            <a href="#" class="card-link">Read Story &rarr;</a>
+          </div>
+        </article>
+
+        <article class="news-card" data-category="faith">
+          <div class="card-media"><img src="assets/images/news-event-performance.jpg" alt="Children singing at an Easter celebration at Deliverance Church International Likoni"></div>
+          <div class="card-body">
+            <span class="tag tag-story">Faith &amp; Spiritual Life</span>
+            <h3 style="font-size:var(--fs-md);">Easter Celebrations at Deliverance Church International Likoni</h3>
+            <p class="card-date">1 April 2025</p>
+            <p class="card-excerpt">KE358 children led worship and a resurrection drama during Easter services at Deliverance Church International Likoni, filling the sanctuary with song.</p>
+            <a href="#" class="card-link">Read Story &rarr;</a>
+          </div>
+        </article>
+
+        <article class="news-card" data-category="events">
+          <div class="card-media"><img src="assets/images/news-event-performance.jpg" alt="Children racing during Sports Day at KE358 Likoni CDC"></div>
+          <div class="card-body">
+            <span class="tag tag-event">Events</span>
+            <h3 style="font-size:var(--fs-md);">Annual Sports Day 2025 — A Day to Remember</h3>
+            <p class="card-date">14 October 2025</p>
+            <p class="card-excerpt">Children, parents, and staff filled the field for a day of races, music, and laughter at KE358 Likoni CDC's biggest event of the year.</p>
+            <a href="#" class="card-link">Read Story &rarr;</a>
+          </div>
+        </article>
+
+        <article class="news-card" data-category="community">
+          <div class="card-media"><img src="assets/images/news-feeding-program.jpg" alt="KE358 Likoni CDC staff distributing supplies to families affected by flooding in Likoni"></div>
+          <div class="card-body">
+            <span class="tag tag-update">Community News</span>
+            <h3 style="font-size:var(--fs-md);">Likoni Flooding Update: How KE358 CDC Responded</h3>
+            <p class="card-date">2 May 2025</p>
+            <p class="card-excerpt">When heavy rains flooded homes near the center, Deliverance Church International Likoni opened its doors and mobilized emergency food and shelter for affected families.</p>
+            <a href="#" class="card-link">Read Story &rarr;</a>
+          </div>
+        </article>
+
+        <article class="news-card" data-category="child-stories">
+          <div class="card-media"><img src="assets/images/news-graduation-awards.jpg" alt="A KE358 Likoni CDC graduate receiving an award certificate on stage"></div>
+          <div class="card-body">
+            <span class="tag tag-story">Child Stories</span>
+            <h3 style="font-size:var(--fs-md);">Top Graduates Honored at Annual Awards Night</h3>
+            <p class="card-date">18 December 2025</p>
+            <p class="card-excerpt">Twelve KE358 children who completed their final year of primary school were celebrated at this year's awards night, hosted at Deliverance Church International Likoni.</p>
+            <a href="#" class="card-link">Read Story &rarr;</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SIDEBAR WIDGET (moved below grid on mobile via layout) -->
+  <section style="background: var(--soft-grey); padding-top: var(--space-lg);">
+    <div class="container news-layout reveal">
+      <div>
+        <h3 style="font-size:var(--fs-md);">Want more stories from Likoni?</h3>
+        <p class="lede" style="margin-bottom:0;">New articles are added regularly. Check back often, or subscribe below to get them delivered to your inbox.</p>
+      </div>
+      <aside class="news-sidebar">
+        <div class="sidebar-widget">
+          <h4>Stay Connected</h4>
+          <form class="newsletter-form newsletter-compact" action="https://mailchimp.com/YOUR_MAILCHIMP_ENDPOINT" method="post" target="_blank" novalidate>
+            <label class="visually-hidden" for="side-first-name">First name</label>
+            <input type="text" id="side-first-name" name="FNAME" placeholder="First name" required>
+            <label class="visually-hidden" for="side-email">Email</label>
+            <input type="email" id="side-email" name="EMAIL" placeholder="Email address" required>
+            <button type="submit" class="btn btn-gold btn-block">Subscribe</button>
+          </form>
+        </div>
+        <div class="sidebar-widget">
+          <h4>Follow Us</h4>
+          <div class="footer-social" style="margin-top:0;">
+            <a href="#" aria-label="Facebook" style="border-color: var(--border-hairline); color: var(--text-dark);"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M13.5 21v-8h2.7l.4-3.3h-3V7.6c0-.9.3-1.6 1.7-1.6h1.5V3.1C15.9 3 14.9 3 13.8 3 11.4 3 9.8 4.4 9.8 7v2.7H7v3.3h2.8V21h3.7Z"/></svg></a>
+            <a href="#" aria-label="Instagram" style="border-color: var(--border-hairline); color: var(--text-dark);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="18" height="18"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
+            <a href="#" aria-label="WhatsApp" style="border-color: var(--border-hairline); color: var(--text-dark);"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.7 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.2-3.6-.8-3-1.2-5-4.2-5.1-4.4-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.3.8-.3h.6c.2 0 .5 0 .7.6.3.7.9 2.3 1 2.5.1.2.2.4 0 .6-.1.2-.2.4-.4.6l-.5.6c-.2.2-.4.4-.2.7.2.4.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.2.5.1.7-.1l.9-1c.3-.3.5-.3.8-.2l2.1 1c.2.1.4.2.5.3.1.2.1.9-.2 1.6Z"/></svg></a>
+            <a href="#" aria-label="YouTube" style="border-color: var(--border-hairline); color: var(--text-dark);"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M22 12s0-3.1-.4-4.6c-.2-.9-.9-1.5-1.7-1.8C18.3 5 12 5 12 5s-6.3 0-7.9.6c-.9.2-1.6.9-1.7 1.8C2 8.9 2 12 2 12s0 3.1.4 4.6c.2.9.9 1.5 1.7 1.8C5.7 19 12 19 12 19s6.3 0 7.9-.6c.9-.2 1.6-.9 1.7-1.8.4-1.5.4-4.6.4-4.6ZM10 15V9l5 3-5 3Z"/></svg></a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <div class="footer-logo">
+        <img src="assets/images/logo-ke358-likoni.png" alt="KE358 Likoni CDC logo">
+        <span class="footer-brand-title">KE358 Likoni CDC</span>
+      </div>
+      <p>KE358 Likoni CDC is a child development program of Deliverance Church International Likoni, running in partnership with Compassion International. For 25 years, we have walked alongside children and families in Likoni — <span class="swahili">Tumaini la Watoto</span>.</p>
+      <div class="footer-social" aria-label="Social media links">
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M13.5 21v-8h2.7l.4-3.3h-3V7.6c0-.9.3-1.6 1.7-1.6h1.5V3.1C15.9 3 14.9 3 13.8 3 11.4 3 9.8 4.4 9.8 7v2.7H7v3.3h2.8V21h3.7Z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="18" height="18"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
+        <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.7 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.2-3.6-.8-3-1.2-5-4.2-5.1-4.4-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.3.8-.3h.6c.2 0 .5 0 .7.6.3.7.9 2.3 1 2.5.1.2.2.4 0 .6-.1.2-.2.4-.4.6l-.5.6c-.2.2-.4.4-.2.7.2.4.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.2.5.1.7-.1l.9-1c.3-.3.5-.3.8-.2l2.1 1c.2.1.4.2.5.3.1.2.1.9-.2 1.6Z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M22 12s0-3.1-.4-4.6c-.2-.9-.9-1.5-1.7-1.8C18.3 5 12 5 12 5s-6.3 0-7.9.6c-.9.2-1.6.9-1.7 1.8C2 8.9 2 12 2 12s0 3.1.4 4.6c.2.9.9 1.5 1.7 1.8C5.7 19 12 19 12 19s6.3 0 7.9-.6c.9-.2 1.6-.9 1.7-1.8.4-1.5.4-4.6.4-4.6ZM10 15V9l5 3-5 3Z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-links-col">
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="sponsor.html">Sponsor a Child</a></li>
+        <li><a href="donate.html">Donate</a></li>
+        <li><a href="involved.html">Get Involved</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact-col">
+      <h4>Contact Info</h4>
+      <ul class="footer-links">
+        <li>Deliverance Church International Likoni, Likoni, Mombasa County, Kenya</li>
+        <li>+254 700 000 000</li>
+        <li>info@ke358likoni.org</li>
+      </ul>
+      <!-- PHASE 2: Replace Mailchimp embed with automated sequence and segmentation -->
+      <div class="footer-newsletter" style="margin-top:1.5rem;">
+        <h4>Newsletter</h4>
+        <form class="newsletter-form" action="https://mailchimp.com/YOUR_MAILCHIMP_ENDPOINT" method="post" target="_blank" novalidate>
+          <label class="visually-hidden" for="footer-first-name">First name</label>
+          <input type="text" id="footer-first-name" name="FNAME" placeholder="First name" required>
+          <label class="visually-hidden" for="footer-email">Email</label>
+          <input type="email" id="footer-email" name="EMAIL" placeholder="Email address" required>
+          <button type="submit" class="btn btn-gold">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="container trust-badges">
+    <span class="trust-badge">Compassion International Partner</span>
+    <span class="trust-badge">25 Years of Service</span>
+    <span class="trust-badge">250 Children Served</span>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2025 KE358 Likoni CDC</span>
+    <span>A Program of Deliverance Church International Likoni</span>
+    <span>In Partnership with Compassion International</span>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

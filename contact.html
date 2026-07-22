@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+  KE358 LIKONI CDC WEBSITE
+  Phase 1 of 3 — Awareness & Information
+  Built: 2025
+
+  PHASE ROADMAP:
+  Phase 1 (current): Static informational site. Forms via Formspree.
+                     Newsletter via Mailchimp embed. Donations routed externally.
+  Phase 2 (next):    Add payment gateway (Pesapal/Flutterwave/Stripe).
+                     Live newsletter automation. CMS for news hub.
+  Phase 3 (future):  Full-stack rebuild with user accounts, donor dashboards,
+                     child progress reports, and admin panel.
+
+  Sections marked PHASE 2: are ready for payment integration.
+  Sections marked PHASE 3: are ready for account/dashboard features.
+
+  Church Partner: Deliverance Church International Likoni
+  Global Partner: Compassion International
+  Contact: info@ke358likoni.org
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — KE358 Likoni CDC</title>
+<meta name="description" content="Get in touch with KE358 Likoni CDC and Deliverance Church International Likoni. We would love to hear from you.">
+<link rel="icon" href="assets/images/favicon-ke358.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="navbar" id="site-navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <img src="assets/images/logo-ke358-likoni.png" alt="KE358 Likoni CDC logo" class="navbar-logo">
+      <div class="navbar-brand-text">
+        <span class="navbar-brand-title">KE358 Likoni CDC</span>
+        <span class="navbar-partner-line">A program of Deliverance Church International Likoni, in partnership with Compassion International</span>
+      </div>
+    </a>
+    <nav class="navbar-links" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="sponsor.html">Sponsor a Child</a>
+      <a href="donate.html">Donate</a>
+      <a href="involved.html">Get Involved</a>
+      <a href="news.html">News</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html" class="is-active" aria-current="page">Contact</a>
+    </nav>
+    <div class="navbar-actions">
+      <div class="navbar-ctas">
+        <a href="sponsor.html" class="btn btn-primary">Sponsor a Child</a>
+        <a href="donate.html" class="btn btn-gold">Donate</a>
+      </div>
+      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-scrim" id="mobile-scrim"></div>
+<div class="mobile-overlay" id="mobile-nav">
+  <nav aria-label="Mobile">
+    <a href="index.html">Home</a>
+    <a href="sponsor.html">Sponsor a Child</a>
+    <a href="donate.html">Donate</a>
+    <a href="involved.html">Get Involved</a>
+    <a href="news.html">News</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="navbar-ctas">
+    <a href="sponsor.html" class="btn btn-primary">Sponsor a Child</a>
+    <a href="donate.html" class="btn btn-gold">Donate</a>
+  </div>
+</div>
+
+<main id="main-content">
+
+  <!-- HERO -->
+  <section class="hero hero--short" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('assets/images/contact-likoni-community.jpg');">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Contact</p>
+      <h1>Get in Touch</h1>
+      <p class="hero-body">Reach out to the KE358 Likoni CDC team at Deliverance Church International Likoni. We would love to hear from you.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container contact-layout">
+
+      <!-- LEFT: CONTACT FORM -->
+      <div class="reveal">
+        <p class="eyebrow">Send a Message</p>
+        <h2>We'd Love to Hear From You</h2>
+        <div class="form-panel">
+          <div class="form-success" role="status" tabindex="-1"></div>
+          <!-- PHASE 2: Form submissions will route to a proper CRM or helpdesk system -->
+          <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="c-name">Full Name</label>
+                <input type="text" id="c-name" name="name" required>
+              </div>
+              <div class="form-group">
+                <label for="c-email">Email</label>
+                <input type="email" id="c-email" name="email" required>
+              </div>
+              <div class="form-group">
+                <label for="c-phone">Phone</label>
+                <input type="tel" id="c-phone" name="phone">
+              </div>
+              <div class="form-group">
+                <label for="c-subject">Subject</label>
+                <select id="c-subject" name="subject" required>
+                  <option value="">Select a subject</option>
+                  <option value="Sponsorship">Sponsorship</option>
+                  <option value="Donation">Donation</option>
+                  <option value="Volunteering">Volunteering</option>
+                  <option value="Partnership">Partnership</option>
+                  <option value="Media">Media</option>
+                  <option value="General">General</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label for="c-message">Message</label>
+                <textarea id="c-message" name="message" required></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- RIGHT: CONTACT DETAILS -->
+      <div class="reveal">
+        <p class="eyebrow">Visit or Call</p>
+        <h2>Contact Details</h2>
+
+        <div class="contact-details-list">
+          <div class="contact-detail-item">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>
+            </span>
+            <div>
+              <h4>Address</h4>
+              <p style="margin:0;">Deliverance Church International Likoni, Likoni, Mombasa County, Kenya</p>
+            </div>
+          </div>
+          <div class="contact-detail-item">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c0-1 .8-1.8 1.8-1.8h1.6c.6 0 1.1.4 1.3 1l1 2.7c.2.5 0 1-.4 1.4L8 9.5c1 2.3 2.7 4 5 5l1.2-1.3c.4-.4.9-.5 1.4-.4l2.7 1c.6.2 1 .7 1 1.3v1.6c0 1-.8 1.8-1.8 1.8C11.5 18.5 5.5 12.5 4 5Z"/></svg>
+            </span>
+            <div>
+              <h4>Phone</h4>
+              <p style="margin:0;">+254 700 000 000</p>
+            </div>
+          </div>
+          <div class="contact-detail-item">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6.5 9 6 9-6"/></svg>
+            </span>
+            <div>
+              <h4>Email</h4>
+              <p style="margin:0;">info@ke358likoni.org</p>
+            </div>
+          </div>
+          <div class="contact-detail-item">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <div>
+              <h4>Office Hours</h4>
+              <p style="margin:0;">Monday&ndash;Friday, 8:00am&ndash;5:00pm EAT</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="form-note" style="margin-bottom:var(--space-md);">KE358 Likoni CDC is a program of Deliverance Church International Likoni, in partnership with Compassion International.</p>
+
+        <div class="map-frame">
+          <iframe
+            src="https://www.google.com/maps?q=Likoni,+Mombasa,+Kenya&output=embed"
+            title="Map showing Likoni, Mombasa County, Kenya"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+        <div class="footer-social" style="margin-top:0;">
+          <a href="#" aria-label="Facebook" style="border-color: var(--border-hairline); color: var(--text-dark);"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M13.5 21v-8h2.7l.4-3.3h-3V7.6c0-.9.3-1.6 1.7-1.6h1.5V3.1C15.9 3 14.9 3 13.8 3 11.4 3 9.8 4.4 9.8 7v2.7H7v3.3h2.8V21h3.7Z"/></svg></a>
+          <a href="#" aria-label="Instagram" style="border-color: var(--border-hairline); color: var(--text-dark);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="18" height="18"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
+          <a href="#" aria-label="WhatsApp" style="border-color: var(--border-hairline); color: var(--text-dark);"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.7 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.2-3.6-.8-3-1.2-5-4.2-5.1-4.4-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.3.8-.3h.6c.2 0 .5 0 .7.6.3.7.9 2.3 1 2.5.1.2.2.4 0 .6-.1.2-.2.4-.4.6l-.5.6c-.2.2-.4.4-.2.7.2.4.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.2.5.1.7-.1l.9-1c.3-.3.5-.3.8-.2l2.1 1c.2.1.4.2.5.3.1.2.1.9-.2 1.6Z"/></svg></a>
+          <a href="#" aria-label="YouTube" style="border-color: var(--border-hairline); color: var(--text-dark);"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M22 12s0-3.1-.4-4.6c-.2-.9-.9-1.5-1.7-1.8C18.3 5 12 5 12 5s-6.3 0-7.9.6c-.9.2-1.6.9-1.7 1.8C2 8.9 2 12 2 12s0 3.1.4 4.6c.2.9.9 1.5 1.7 1.8C5.7 19 12 19 12 19s6.3 0 7.9-.6c.9-.2 1.6-.9 1.7-1.8.4-1.5.4-4.6.4-4.6ZM10 15V9l5 3-5 3Z"/></svg></a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <div class="footer-logo">
+        <img src="assets/images/logo-ke358-likoni.png" alt="KE358 Likoni CDC logo">
+        <span class="footer-brand-title">KE358 Likoni CDC</span>
+      </div>
+      <p>KE358 Likoni CDC is a child development program of Deliverance Church International Likoni, running in partnership with Compassion International. For 25 years, we have walked alongside children and families in Likoni — <span class="swahili">Tumaini la Watoto</span>.</p>
+      <div class="footer-social" aria-label="Social media links">
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M13.5 21v-8h2.7l.4-3.3h-3V7.6c0-.9.3-1.6 1.7-1.6h1.5V3.1C15.9 3 14.9 3 13.8 3 11.4 3 9.8 4.4 9.8 7v2.7H7v3.3h2.8V21h3.7Z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="18" height="18"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
+        <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.7 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.2-3.6-.8-3-1.2-5-4.2-5.1-4.4-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.3.8-.3h.6c.2 0 .5 0 .7.6.3.7.9 2.3 1 2.5.1.2.2.4 0 .6-.1.2-.2.4-.4.6l-.5.6c-.2.2-.4.4-.2.7.2.4.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.2.5.1.7-.1l.9-1c.3-.3.5-.3.8-.2l2.1 1c.2.1.4.2.5.3.1.2.1.9-.2 1.6Z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M22 12s0-3.1-.4-4.6c-.2-.9-.9-1.5-1.7-1.8C18.3 5 12 5 12 5s-6.3 0-7.9.6c-.9.2-1.6.9-1.7 1.8C2 8.9 2 12 2 12s0 3.1.4 4.6c.2.9.9 1.5 1.7 1.8C5.7 19 12 19 12 19s6.3 0 7.9-.6c.9-.2 1.6-.9 1.7-1.8.4-1.5.4-4.6.4-4.6ZM10 15V9l5 3-5 3Z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-links-col">
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="sponsor.html">Sponsor a Child</a></li>
+        <li><a href="donate.html">Donate</a></li>
+        <li><a href="involved.html">Get Involved</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact-col">
+      <h4>Contact Info</h4>
+      <ul class="footer-links">
+        <li>Deliverance Church International Likoni, Likoni, Mombasa County, Kenya</li>
+        <li>+254 700 000 000</li>
+        <li>info@ke358likoni.org</li>
+      </ul>
+      <!-- PHASE 2: Replace Mailchimp embed with automated sequence and segmentation -->
+      <div class="footer-newsletter" style="margin-top:1.5rem;">
+        <h4>Newsletter</h4>
+        <form class="newsletter-form" action="https://mailchimp.com/YOUR_MAILCHIMP_ENDPOINT" method="post" target="_blank" novalidate>
+          <label class="visually-hidden" for="footer-first-name">First name</label>
+          <input type="text" id="footer-first-name" name="FNAME" placeholder="First name" required>
+          <label class="visually-hidden" for="footer-email">Email</label>
+          <input type="email" id="footer-email" name="EMAIL" placeholder="Email address" required>
+          <button type="submit" class="btn btn-gold">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="container trust-badges">
+    <span class="trust-badge">Compassion International Partner</span>
+    <span class="trust-badge">25 Years of Service</span>
+    <span class="trust-badge">250 Children Served</span>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2025 KE358 Likoni CDC</span>
+    <span>A Program of Deliverance Church International Likoni</span>
+    <span>In Partnership with Compassion International</span>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

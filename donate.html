@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+  KE358 LIKONI CDC WEBSITE
+  Phase 1 of 3 — Awareness & Information
+  Built: 2025
+
+  PHASE ROADMAP:
+  Phase 1 (current): Static informational site. Forms via Formspree.
+                     Newsletter via Mailchimp embed. Donations routed externally.
+  Phase 2 (next):    Add payment gateway (Pesapal/Flutterwave/Stripe).
+                     Live newsletter automation. CMS for news hub.
+  Phase 3 (future):  Full-stack rebuild with user accounts, donor dashboards,
+                     child progress reports, and admin panel.
+
+  Sections marked PHASE 2: are ready for payment integration.
+  Sections marked PHASE 3: are ready for account/dashboard features.
+
+  Church Partner: Deliverance Church International Likoni
+  Global Partner: Compassion International
+  Contact: info@ke358likoni.org
+
+  PHASE 1: This page is INFORMATIONAL ONLY. No payment processing happens here.
+  Local donors are given M-Pesa Paybill details. International donors are routed
+  to Compassion International's giving page.
+  PHASE 2: This page will integrate Pesapal/Flutterwave for M-Pesa, Stripe for cards,
+  and PayPal for international donors.
+  PHASE 3: Authenticated donors will see their giving history on this page.
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donate — KE358 Likoni CDC</title>
+<meta name="description" content="Give to KE358 Likoni CDC via M-Pesa, bank transfer, or Compassion International. All giving supports children in Likoni through Deliverance Church International Likoni.">
+<link rel="icon" href="assets/images/favicon-ke358.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="navbar" id="site-navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <img src="assets/images/logo-ke358-likoni.png" alt="KE358 Likoni CDC logo" class="navbar-logo">
+      <div class="navbar-brand-text">
+        <span class="navbar-brand-title">KE358 Likoni CDC</span>
+        <span class="navbar-partner-line">A program of Deliverance Church International Likoni, in partnership with Compassion International</span>
+      </div>
+    </a>
+    <nav class="navbar-links" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="sponsor.html">Sponsor a Child</a>
+      <a href="donate.html" class="is-active" aria-current="page">Donate</a>
+      <a href="involved.html">Get Involved</a>
+      <a href="news.html">News</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="navbar-actions">
+      <div class="navbar-ctas">
+        <a href="sponsor.html" class="btn btn-primary">Sponsor a Child</a>
+        <a href="donate.html" class="btn btn-gold">Donate</a>
+      </div>
+      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-scrim" id="mobile-scrim"></div>
+<div class="mobile-overlay" id="mobile-nav">
+  <nav aria-label="Mobile">
+    <a href="index.html">Home</a>
+    <a href="sponsor.html">Sponsor a Child</a>
+    <a href="donate.html">Donate</a>
+    <a href="involved.html">Get Involved</a>
+    <a href="news.html">News</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="navbar-ctas">
+    <a href="sponsor.html" class="btn btn-primary">Sponsor a Child</a>
+    <a href="donate.html" class="btn btn-gold">Donate</a>
+  </div>
+</div>
+
+<main id="main-content">
+
+  <!-- HERO (50vh) -->
+  <section class="hero hero--short" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('assets/images/donate-hero-child.jpg');">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Give</p>
+      <h1>Your Gift Changes Everything</h1>
+      <p class="hero-body">Every shilling and every dollar given to KE358 Likoni CDC goes directly to a child in Likoni. All giving is managed by Deliverance Church International Likoni in partnership with Compassion International.</p>
+    </div>
+  </section>
+
+  <!-- HOW TO GIVE (Phase 1 — Informational) -->
+  <section id="ways-to-give">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Phase 1 &bull; Informational</p>
+        <h2>Ways to Give</h2>
+        <p class="lede">No payments are processed on this page. Follow the instructions below to give directly, then let us know so we can say asante.</p>
+      </div>
+
+      <div class="giving-methods reveal">
+
+        <!-- CARD 1: M-Pesa -->
+        <!-- PHASE 2: Replace with live Pesapal/Flutterwave M-Pesa payment button -->
+        <div class="giving-card" id="mpesa-giving">
+          <h3>M-Pesa Paybill</h3>
+          <p class="card-excerpt" style="margin:0;">For donors giving from within Kenya.</p>
+          <div id="mpesa-amount-callout"></div>
+          <ol>
+            <li>Go to M-Pesa on your phone</li>
+            <li>Select Lipa na M-Pesa</li>
+            <li>Select Pay Bill</li>
+            <li>Enter Business Number: <strong>000000</strong></li>
+            <li>Enter Account Number: <strong>KE358LIKONI</strong></li>
+            <li>Enter Amount</li>
+            <li>Enter PIN and confirm</li>
+          </ol>
+          <p style="font-size:var(--fs-sm);">After sending, please email <a href="mailto:info@ke358likoni.org" class="text-link">info@ke358likoni.org</a> with your name and transaction code so we can acknowledge your gift.</p>
+          <div class="callout callout-teal">Your gift goes directly to Deliverance Church International Likoni for use in the KE358 CDC program.</div>
+        </div>
+
+        <!-- CARD 2: Compassion International -->
+        <!-- PHASE 2: Replace with embedded Stripe/PayPal form for direct international giving -->
+        <div class="giving-card">
+          <h3>Give Through Compassion International</h3>
+          <p style="font-size:var(--fs-sm); color:rgba(26,26,46,0.75);">International donors can give directly to the KE358 Likoni CDC program through Compassion International's secure global giving platform.</p>
+          <a href="https://www.compassion.com/give/donate/" class="btn btn-primary" target="_blank" rel="noopener">Give on Compassion.com</a>
+          <div class="callout">Compassion International is Deliverance Church International Likoni's trusted global partner. All funds are directed to KE358 Likoni CDC.</div>
+        </div>
+
+        <!-- CARD 3: Bank Transfer -->
+        <div class="giving-card">
+          <h3>Bank Transfer</h3>
+          <div class="giving-detail-row"><span>Account Name</span><span>Deliverance Church International Likoni &mdash; CDC Program</span></div>
+          <div class="giving-detail-row"><span>Bank</span><span>(placeholder bank name)</span></div>
+          <div class="giving-detail-row"><span>Branch</span><span>Likoni</span></div>
+          <div class="giving-detail-row"><span>Account Number</span><span>000000000</span></div>
+          <p style="font-size:var(--fs-sm); margin-top:var(--space-sm);">Please email <a href="mailto:info@ke358likoni.org" class="text-link">info@ke358likoni.org</a> after transferring so we can acknowledge your gift.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GIFT CATALOG -->
+  <!-- PHASE 2: Each "Give This Gift" button will trigger a live payment flow -->
+  <section style="background: var(--soft-grey);">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Gift Catalog</p>
+        <h2>Give a Specific Gift</h2>
+        <p class="lede">Not sure how much to give? Here are some things your gift can provide.</p>
+      </div>
+      <div class="card-grid cols-4 reveal">
+
+        <article class="gift-card">
+          <div class="card-media"><img src="assets/images/gift-food-basket.jpg" alt="A basket of staple foods provided to a family through KE358 Likoni CDC"></div>
+          <div class="card-body">
+            <h3 style="font-size:var(--fs-md); margin:0;">Food Basket</h3>
+            <span class="gift-price">KES 1,500 / $12</span>
+            <p class="card-excerpt">Provides a basket of staple foods for a family in Likoni for one week.</p>
+            <button type="button" class="btn btn-teal btn-block" data-gift-amount="KES 1,500" data-gift-name="a Food Basket" data-scroll-target="#mpesa-giving">Give This Gift</button>
+          </div>
+        </article>
+
+        <article class="gift-card">
+          <div class="card-media"><img src="assets/images/gift-school-supplies.jpg" alt="A school supplies kit including books and pencils provided through KE358 Likoni CDC"></div>
+          <div class="card-body">
+            <h3 style="font-size:var(--fs-md); margin:0;">School Supplies Kit</h3>
+            <span class="gift-price">KES 2,000 / $16</span>
+            <p class="card-excerpt">Equips one child with exercise books, pens, and a school bag for the term.</p>
+            <button type="button" class="btn btn-teal btn-block" data-gift-amount="KES 2,000" data-gift-name="a School Supplies Kit" data-scroll-target="#mpesa-giving">Give This Gift</button>
+          </div>
+        </article>
+
+        <article class="gift-card">
+          <div class="card-media"><img src="assets/images/gift-medical-care.jpg" alt="A child receiving a routine medical checkup at KE358 Likoni CDC"></div>
+          <div class="card-body">
+            <h3 style="font-size:var(--fs-md); margin:0;">Medical Checkup</h3>
+            <span class="gift-price">KES 2,500 / $20</span>
+            <p class="card-excerpt">Covers a full health screening and any follow-up care a child needs.</p>
+            <button type="button" class="btn btn-teal btn-block" data-gift-amount="KES 2,500" data-gift-name="a Medical Checkup" data-scroll-target="#mpesa-giving">Give This Gift</button>
+          </div>
+        </article>
+
+        <article class="gift-card">
+          <div class="card-media"><img src="assets/images/gift-spiritual-resource.jpg" alt="A Bible and Sunday school materials used in spiritual mentorship at KE358 Likoni CDC"></div>
+          <div class="card-body">
+            <h3 style="font-size:var(--fs-md); margin:0;">Spiritual Resource</h3>
+            <span class="gift-price">KES 800 / $6</span>
+            <p class="card-excerpt">Provides a Bible or Sunday school materials for discipleship at Deliverance Church International Likoni.</p>
+            <button type="button" class="btn btn-teal btn-block" data-gift-amount="KES 800" data-gift-name="a Spiritual Resource" data-scroll-target="#mpesa-giving">Give This Gift</button>
+          </div>
+        </article>
+
+      </div>
+      <p class="form-note reveal" style="margin-top:var(--space-md);">For international donors, gifts from the catalog above can be given through <a href="https://www.compassion.com/give/donate/" class="text-link" target="_blank" rel="noopener">Compassion.com</a>.</p>
+    </div>
+  </section>
+
+  <!-- DONATION IMPACT -->
+  <!-- PHASE 3: Authenticated donors will see personal impact statements tied to their actual giving history -->
+  <section>
+    <div class="container">
+      <div class="section-head center reveal" style="margin-inline:auto;">
+        <p class="eyebrow" style="justify-content:center;">Impact</p>
+        <h2>What Your Gift Provides</h2>
+      </div>
+      <div class="impact-strip reveal">
+        <div class="impact-item">
+          <strong>KES 500</strong>
+          <p style="margin:0; font-size:var(--fs-sm);">Feeds a child for a week</p>
+        </div>
+        <div class="impact-item">
+          <strong>KES 2,500</strong>
+          <p style="margin:0; font-size:var(--fs-sm);">Covers a monthly health checkup</p>
+        </div>
+        <div class="impact-item">
+          <strong>KES 5,000</strong>
+          <p style="margin:0; font-size:var(--fs-sm);">Covers school supplies for a full term</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GIVING TRANSPARENCY -->
+  <section style="background: var(--soft-grey);">
+    <div class="container reveal" style="max-width:760px;">
+      <p class="eyebrow">Accountability</p>
+      <h2>Your Gift Is Accountable</h2>
+      <p class="lede">All donations to KE358 Likoni CDC are received and managed by Deliverance Church International Likoni. The program operates under Compassion International's financial accountability standards, and financial reports are available on request.</p>
+      <a href="contact.html" class="text-link">Contact us for financial reports &rarr;</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <div class="footer-logo">
+        <img src="assets/images/logo-ke358-likoni.png" alt="KE358 Likoni CDC logo">
+        <span class="footer-brand-title">KE358 Likoni CDC</span>
+      </div>
+      <p>KE358 Likoni CDC is a child development program of Deliverance Church International Likoni, running in partnership with Compassion International. For 25 years, we have walked alongside children and families in Likoni — <span class="swahili">Tumaini la Watoto</span>.</p>
+      <div class="footer-social" aria-label="Social media links">
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M13.5 21v-8h2.7l.4-3.3h-3V7.6c0-.9.3-1.6 1.7-1.6h1.5V3.1C15.9 3 14.9 3 13.8 3 11.4 3 9.8 4.4 9.8 7v2.7H7v3.3h2.8V21h3.7Z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="18" height="18"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
+        <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.7 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.2-3.6-.8-3-1.2-5-4.2-5.1-4.4-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.3.8-.3h.6c.2 0 .5 0 .7.6.3.7.9 2.3 1 2.5.1.2.2.4 0 .6-.1.2-.2.4-.4.6l-.5.6c-.2.2-.4.4-.2.7.2.4.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.2.5.1.7-.1l.9-1c.3-.3.5-.3.8-.2l2.1 1c.2.1.4.2.5.3.1.2.1.9-.2 1.6Z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M22 12s0-3.1-.4-4.6c-.2-.9-.9-1.5-1.7-1.8C18.3 5 12 5 12 5s-6.3 0-7.9.6c-.9.2-1.6.9-1.7 1.8C2 8.9 2 12 2 12s0 3.1.4 4.6c.2.9.9 1.5 1.7 1.8C5.7 19 12 19 12 19s6.3 0 7.9-.6c.9-.2 1.6-.9 1.7-1.8.4-1.5.4-4.6.4-4.6ZM10 15V9l5 3-5 3Z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-links-col">
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="sponsor.html">Sponsor a Child</a></li>
+        <li><a href="donate.html">Donate</a></li>
+        <li><a href="involved.html">Get Involved</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact-col">
+      <h4>Contact Info</h4>
+      <ul class="footer-links">
+        <li>Deliverance Church International Likoni, Likoni, Mombasa County, Kenya</li>
+        <li>+254 700 000 000</li>
+        <li>info@ke358likoni.org</li>
+      </ul>
+      <!-- PHASE 2: Replace Mailchimp embed with automated sequence and segmentation -->
+      <div class="footer-newsletter" style="margin-top:1.5rem;">
+        <h4>Newsletter</h4>
+        <form class="newsletter-form" action="https://mailchimp.com/YOUR_MAILCHIMP_ENDPOINT" method="post" target="_blank" novalidate>
+          <label class="visually-hidden" for="footer-first-name">First name</label>
+          <input type="text" id="footer-first-name" name="FNAME" placeholder="First name" required>
+          <label class="visually-hidden" for="footer-email">Email</label>
+          <input type="email" id="footer-email" name="EMAIL" placeholder="Email address" required>
+          <button type="submit" class="btn btn-gold">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="container trust-badges">
+    <span class="trust-badge">Compassion International Partner</span>
+    <span class="trust-badge">25 Years of Service</span>
+    <span class="trust-badge">250 Children Served</span>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2025 KE358 Likoni CDC</span>
+    <span>A Program of Deliverance Church International Likoni</span>
+    <span>In Partnership with Compassion International</span>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
