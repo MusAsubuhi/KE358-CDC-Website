@@ -166,6 +166,10 @@ document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('.newsletter-form').forEach(function (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
       var wrapper = form.parentElement;
       var msg = document.createElement('p');
       msg.className = 'swahili form-note';

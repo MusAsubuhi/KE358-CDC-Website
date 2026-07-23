@@ -667,6 +667,12 @@ p {
   margin-top: -6px;
 }
 
+@media (max-width: 640px) {
+  .wave-divider {
+    height: 32px;
+  }
+}
+
 /* === STATS BAR === */
 .stats-bar {
   background: var(--primary-blue);
@@ -789,6 +795,10 @@ p {
   }
   .pillars-list {
     grid-template-columns: 1fr;
+  }
+  .split-media,
+  .mission-section .split-media {
+    min-height: 0;
   }
 }
 
@@ -1038,6 +1048,13 @@ p {
   flex-direction: column;
   gap: var(--space-3xs);
   margin-bottom: var(--space-md);
+  min-width: 0;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
 }
 
 .form-group.full {
@@ -1773,6 +1790,10 @@ input:focus, select:focus, textarea:focus {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   gap: var(--space-xl);
+}
+
+.contact-layout > * {
+  min-width: 0;
 }
 
 .contact-details-list {
