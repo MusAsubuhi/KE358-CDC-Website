@@ -231,3 +231,9 @@ document.addEventListener('DOMContentLoaded', function () {
    - Dashboard routing and route guarding for sponsors/admins
    - Personalized content loading (sponsored child data, giving history)
    ========================================================= */
+
+/* Footer copyright year: always show the current year */
+(function () {
+  var years = document.querySelectorAll('[data-copyright-year]');
+  for (var i = 0; i < years.length; i++) years[i].textContent = new Date().getFullYear();
+})();
