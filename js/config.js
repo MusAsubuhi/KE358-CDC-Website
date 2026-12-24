@@ -4,7 +4,7 @@
   Public values only: never put passwords, API keys or bank details in this file.
 */
 window.KE358 = {
-  email: '',          // public enquiry mailbox
+  email: 'ke358deliverancelikonicdc@gmail.com', // public enquiry mailbox
   phone: '',          // e.g. '+254 7xx xxx xxx'
   whatsapp: '',       // digits only, with country code
   officeHours: '',

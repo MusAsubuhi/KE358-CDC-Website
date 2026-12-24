@@ -1,7 +1,8 @@
 # Launch plan: what waits for what
 
 ## Possible before any domain
-- [ ] Choose a public mailbox and phone number, confirm in `js/config.js`
+- [x] Public mailbox set in `js/config.js`
+- [ ] Confirm a public phone number and add it there
 - [ ] Church confirms office hours
 - [ ] Child protection lead reviews safeguarding, volunteer and partner wording
 - [ ] Ask Compassion what the site may say about sponsorship and giving
