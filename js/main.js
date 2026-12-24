@@ -1,239 +1,103 @@
-/*
-  KE358 LIKONI CDC WEBSITE — main.js
-  Phase 1 of 3 — Awareness & Information
-  Vanilla JS only. Shared across all 7 pages.
-*/
-
+/* KE358 Likoni CDC: shared script. Vanilla JS. */
 document.addEventListener('DOMContentLoaded', function () {
+  var cfg = window.KE358 || {};
+  var all = function (s, root) { return Array.prototype.slice.call((root || document).querySelectorAll(s)); };
 
-  /* ---------- Navbar: mobile menu drawer + scroll state ---------- */
+  /* Menu */
   var navbar = document.querySelector('.navbar');
-  var hamburger = document.querySelector('.hamburger');
-  var mobileOverlay = document.querySelector('.mobile-overlay');
-  var mobileScrim = document.querySelector('.mobile-scrim');
-
-  function setMobileMenu(isOpen) {
-    if (mobileOverlay) mobileOverlay.classList.toggle('is-open', isOpen);
-    if (mobileScrim) mobileScrim.classList.toggle('is-open', isOpen);
-    if (hamburger) {
-      hamburger.classList.toggle('is-open', isOpen);
-      hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    }
-    document.body.style.overflow = isOpen ? 'hidden' : '';
+  var burger = document.querySelector('.hamburger');
+  var overlay = document.querySelector('.mobile-overlay');
+  var scrim = document.querySelector('.mobile-scrim');
+  function menu(open) {
+    [overlay, scrim, burger].forEach(function (el) { el.classList.toggle('is-open', open); });
+    burger.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
   }
-
-  if (hamburger && mobileOverlay) {
-    hamburger.addEventListener('click', function () {
-      setMobileMenu(!mobileOverlay.classList.contains('is-open'));
-    });
-
-    mobileOverlay.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        setMobileMenu(false);
-      });
-    });
-
-    if (mobileScrim) {
-      mobileScrim.addEventListener('click', function () {
-        setMobileMenu(false);
-      });
-    }
-
+  if (burger && overlay && scrim) {
+    burger.addEventListener('click', function () { menu(!overlay.classList.contains('is-open')); });
+    scrim.addEventListener('click', function () { menu(false); });
+    all('a', overlay).forEach(function (a) { a.addEventListener('click', function () { menu(false); }); });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && mobileOverlay.classList.contains('is-open')) {
-        setMobileMenu(false);
-      }
+      if (e.key === 'Escape' && overlay.classList.contains('is-open')) { menu(false); burger.focus(); }
     });
   }
+  function onScroll() { if (navbar) navbar.classList.toggle('is-solid', window.scrollY > 40); }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
 
-  function handleScrollState() {
-    if (!navbar) return;
-    if (window.scrollY > 40) {
-      navbar.classList.add('is-solid');
-    } else {
-      navbar.classList.remove('is-solid');
-    }
-  }
-  handleScrollState();
-  window.addEventListener('scroll', handleScrollState, { passive: true });
-
-  /* ---------- Smooth scroll for in-page anchor links ---------- */
-  document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
-    anchor.addEventListener('click', function (e) {
-      var targetId = anchor.getAttribute('href');
-      if (targetId.length > 1) {
-        var target = document.querySelector(targetId);
-        if (target) {
-          e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }
+  /* Questions */
+  all('.accordion-item').forEach(function (item) {
+    var t = item.querySelector('.accordion-trigger');
+    var p = item.querySelector('.accordion-panel');
+    p.style.visibility = 'hidden';
+    t.addEventListener('click', function () {
+      var open = !item.classList.contains('is-open');
+      item.classList.toggle('is-open', open);
+      t.setAttribute('aria-expanded', String(open));
+      p.style.visibility = open ? 'visible' : 'hidden';
+      p.style.maxHeight = open ? p.scrollHeight + 'px' : null;
     });
   });
 
-  /* ---------- FAQ accordion (sponsor.html) ---------- */
-  document.querySelectorAll('.accordion-item').forEach(function (item) {
-    var trigger = item.querySelector('.accordion-trigger');
-    var panel = item.querySelector('.accordion-panel');
-    if (!trigger || !panel) return;
-
-    trigger.addEventListener('click', function () {
-      var isOpen = item.classList.contains('is-open');
-
-      document.querySelectorAll('.accordion-item.is-open').forEach(function (openItem) {
-        if (openItem !== item) {
-          openItem.classList.remove('is-open');
-          openItem.querySelector('.accordion-panel').style.maxHeight = null;
-          openItem.querySelector('.accordion-trigger').setAttribute('aria-expanded', 'false');
-        }
-      });
-
-      if (isOpen) {
-        item.classList.remove('is-open');
-        panel.style.maxHeight = null;
-        trigger.setAttribute('aria-expanded', 'false');
-      } else {
-        item.classList.add('is-open');
-        panel.style.maxHeight = panel.scrollHeight + 'px';
-        trigger.setAttribute('aria-expanded', 'true');
-      }
+  /* Show only what has been configured (see config.js) */
+  all('[data-show]').forEach(function (el) { el.hidden = !cfg[el.dataset.show]; });
+  all('[data-hide-when]').forEach(function (el) { el.hidden = !!cfg[el.dataset.hideWhen]; });
+  all('[data-text]').forEach(function (el) { el.textContent = cfg[el.dataset.text] || ''; });
+  all('[data-link]').forEach(function (el) {
+    var kind = el.dataset.link, v = cfg[kind];
+    if (!v) return;
+    if (kind === 'email') { el.href = 'mailto:' + v; el.textContent = v; }
+    if (kind === 'phone') { el.href = 'tel:' + v.replace(/\s/g, ''); el.textContent = v; }
+    if (kind === 'whatsapp') { el.href = 'https://wa.me/' + v; }
+  });
+  all('[data-social]').forEach(function (box) {
+    Object.keys(cfg.social || {}).forEach(function (name) {
+      if (!cfg.social[name]) return;
+      var a = document.createElement('a');
+      a.href = cfg.social[name];
+      a.rel = 'noopener';
+      a.textContent = name.charAt(0).toUpperCase() + name.slice(1);
+      a.className = 'text-link';
+      box.appendChild(a);
+      box.hidden = false;
     });
   });
 
-  /* ---------- News category filter (news.html) ---------- */
-  var filterBar = document.querySelector('.filter-bar');
-  if (filterBar) {
-    var pills = filterBar.querySelectorAll('.filter-pill');
-    var newsCards = document.querySelectorAll('[data-category]');
-
-    pills.forEach(function (pill) {
-      pill.addEventListener('click', function () {
-        pills.forEach(function (p) { p.classList.remove('is-active'); });
-        pill.classList.add('is-active');
-        var category = pill.getAttribute('data-filter');
-
-        newsCards.forEach(function (card) {
-          if (category === 'all' || card.getAttribute('data-category') === category) {
-            card.style.display = '';
-          } else {
-            card.style.display = 'none';
-          }
-        });
-      });
-    });
-  }
-
-  /* ---------- Form submission handling (Formspree) ----------
-     Forms POST to Formspree in the background; we intercept the
-     response to show a warm Swahili confirmation without a page reload. */
-  function wireForm(formId, messageOverride) {
-    var form = document.getElementById(formId);
-    if (!form) return;
-    var panel = form.closest('.form-panel');
-    var successBox = panel ? panel.querySelector('.form-success') : null;
-
+  /* Enquiry forms: POST to formEndpoint, else open the visitor's email app,
+     else stay hidden behind the "visit us" notice. */
+  var channel = cfg.formEndpoint || cfg.email;
+  all('[data-no-channel]').forEach(function (el) { el.hidden = !!channel; });
+  all('[data-has-channel]').forEach(function (el) { el.hidden = !channel; });
+  all('.enquiry-form').forEach(function (form) {
+    form.hidden = !channel;
+    var status = form.querySelector('.form-status');
+    var button = form.querySelector('button[type="submit"]');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var data = new FormData(form);
-
-      fetch(form.action, {
-        method: 'POST',
-        body: data,
-        headers: { 'Accept': 'application/json' }
-      }).then(function (response) {
-        if (response.ok) {
-          if (panel) panel.classList.add('is-submitted');
-          if (successBox) {
-            successBox.classList.add('is-visible');
-            successBox.textContent = messageOverride;
-            successBox.focus();
-          }
-        } else {
-          alert('Samahani, something went wrong. Please email info@ke358likoni.org directly.');
-        }
-      }).catch(function () {
-        alert('Samahani, something went wrong. Please email info@ke358likoni.org directly.');
-      });
-    });
-  }
-
-  wireForm('contact-form', 'Asante sana! Your message has been received. We will respond within 2 business days.');
-  wireForm('volunteer-form', 'Asante sana! Your application has been received. The KE358 Likoni CDC team will be in touch soon.');
-
-  /* ---------- Newsletter forms (Mailchimp embed, Phase 1) ----------
-     PHASE 2: Replace this intercept with Mailchimp's automated welcome
-     sequence + audience segmentation (local community vs international). */
-  document.querySelectorAll('.newsletter-form').forEach(function (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!form.checkValidity()) {
-        form.reportValidity();
+      var data = { kind: form.dataset.kind };
+      new FormData(form).forEach(function (v, k) { data[k] = v; });
+      if (!cfg.formEndpoint) {
+        var body = Object.keys(data).map(function (k) { return k + ': ' + data[k]; }).join('\n');
+        window.location.href = 'mailto:' + cfg.email + '?subject=' +
+          encodeURIComponent('Website enquiry: ' + data.kind) + '&body=' + encodeURIComponent(body);
+        status.textContent = 'Your email app should open. Nothing is sent until you press send there.';
         return;
       }
-      var wrapper = form.parentElement;
-      var msg = document.createElement('p');
-      msg.className = 'swahili form-note';
-      msg.style.marginTop = '0.75rem';
-      msg.textContent = 'Asante! Thank you for subscribing. We will be in touch soon.';
-      form.style.display = 'none';
-      wrapper.appendChild(msg);
+      button.disabled = true;
+      status.textContent = 'Sending...';
+      fetch(cfg.formEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        form.reset();
+        status.textContent = 'Asante. Your message has been received.';
+      }).catch(function () {
+        status.textContent = 'Sorry, that did not send. Please try again later or visit the church office.';
+      }).then(function () { button.disabled = false; });
     });
   });
 
-  /* ---------- Donate page: "Give This Gift" scroll + amount callout ---------- */
-  var mpesaCallout = document.getElementById('mpesa-amount-callout');
-  document.querySelectorAll('[data-gift-amount]').forEach(function (btn) {
-    btn.addEventListener('click', function (e) {
-      var targetSelector = btn.getAttribute('data-scroll-target');
-      if (!targetSelector) return;
-      var target = document.querySelector(targetSelector);
-      if (!target) return;
-
-      if (mpesaCallout) {
-        var amountKes = btn.getAttribute('data-gift-amount');
-        var giftName = btn.getAttribute('data-gift-name');
-        mpesaCallout.textContent = 'Giving ' + giftName + ' — ' + amountKes + ' via M-Pesa Paybill below.';
-        mpesaCallout.classList.add('is-visible');
-      }
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-  });
-
-  /* ---------- Scroll-triggered fade-in reveal ---------- */
-  var revealEls = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && revealEls.length) {
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-
-    revealEls.forEach(function (el) { observer.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add('is-visible'); });
-  }
-
+  all('[data-copyright-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 });
-
-/* =========================================================
-   PHASE 2 (documented, not implemented):
-   - Donation amount selector + Give Once/Monthly toggle logic
-   - Payment method tab switching (M-Pesa / Card / PayPal)
-   - Live payment gateway calls (Pesapal/Flutterwave/Stripe SDK)
-   ========================================================= */
-
-/* =========================================================
-   PHASE 3 (documented, not implemented):
-   - Authentication state management (login/logout, session check)
-   - Dashboard routing and route guarding for sponsors/admins
-   - Personalized content loading (sponsored child data, giving history)
-   ========================================================= */
-
-/* Footer copyright year: always show the current year */
-(function () {
-  var years = document.querySelectorAll('[data-copyright-year]');
-  for (var i = 0; i < years.length; i++) years[i].textContent = new Date().getFullYear();
-})();

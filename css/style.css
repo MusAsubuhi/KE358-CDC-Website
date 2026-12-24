@@ -1,6 +1,5 @@
 /*
   KE358 LIKONI CDC WEBSITE — Stylesheet
-  Phase 1 of 3 — Awareness & Information
   Shared across all 7 pages. See file section markers below.
 */
 
@@ -1873,20 +1872,52 @@ input:focus, select:focus, textarea:focus {
   .hero-ctas .btn { width: 100%; }
 }
 
-/* =========================================================
-   PHASE 2 (documented, not implemented):
-   - Payment method tabs (M-Pesa / Card / PayPal) on donate.html
-   - Recurring "Give Once / Monthly" toggle styles
-   - Transaction state styles (processing, success, failure)
-   - Giving-history table styles for email-lookup page
-   ========================================================= */
-
-/* =========================================================
-   PHASE 3 (documented, not implemented):
-   - Auth screens: login, register, password reset
-   - Sponsor dashboard layout (sidebar nav + content panels)
-   - Child progress report cards (access-controlled)
-   - Admin dashboard layout and data tables
-   - Secure messaging / letter-exchange thread UI
-   - Community prayer wall card styles
-   ========================================================= */
+/* === JOURNEY LAYOUT === */
+[hidden] { display: none !important; }
+.mobile-overlay { visibility: hidden; transition: transform 0.35s ease, visibility 0s 0.35s; }
+.mobile-overlay.is-open { visibility: visible; transition: transform 0.35s ease; }
+.page-head, .home-hero { background: var(--primary-blue-dark); color: var(--white); padding-top: calc(var(--navbar-height) + var(--space-xl)); }
+.page-head h1, .home-hero h1 { color: var(--white); font-size: var(--fs-2xl); max-width: 18ch; }
+.page-head p:not(.hero-eyebrow) { max-width: 60ch; margin: 0; color: rgba(255,255,255,0.9); font-size: var(--fs-md); }
+.home-hero h1 { font-size: var(--fs-3xl); }
+.home-hero .hero-body { margin-bottom: 0; }
+.home-hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); align-items: start; }
+.path-list h2 { color: var(--white); font-size: var(--fs-lg); }
+.path-list li { border-top: 1px solid rgba(255,255,255,0.22); }
+.path-list a { display: block; padding: var(--space-sm) 0; min-height: 44px; }
+.path-title { display: block; font-weight: 600; }
+.path-title::after { content: " \2192"; color: var(--accent-gold); }
+.path-note { display: block; font-size: var(--fs-sm); color: rgba(255,255,255,0.78); }
+.path-list a:hover .path-title { color: var(--accent-gold); }
+.tint { background: var(--soft-grey); }
+.ledger { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-xl); align-items: start; }
+.ledger-body { max-width: 68ch; min-width: 0; }
+.ledger-body > * + * { margin-top: var(--space-md); }
+.ledger-body h3 { font-size: var(--fs-lg); margin-bottom: var(--space-2xs); }
+.areas > div, .choice, .people li, .rules li { border-top: 1px solid var(--border-hairline); padding-block: var(--space-sm); }
+.areas { margin: 0; }
+.areas dt { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-md); }
+.areas dd { margin: 0; }
+.choice { padding-block: var(--space-md); }
+.path-steps { list-style: none; counter-reset: step; }
+.path-steps li { counter-increment: step; position: relative; padding-left: 3rem; margin-bottom: var(--space-md); }
+.path-steps li::before { content: counter(step); position: absolute; left: 0; top: 0; font-family: var(--font-display); font-size: var(--fs-lg); color: var(--coastal-teal-dark); }
+.path-steps h3 { margin-bottom: 0; }
+.path-steps p { margin: 0; }
+.people li { display: flex; justify-content: space-between; gap: var(--space-sm); flex-wrap: wrap; }
+.notice { border-left: 4px solid var(--coastal-teal); background: var(--white); padding: var(--space-sm) var(--space-md); }
+.notice p { margin: 0; }
+.notice-warn { border-left-color: var(--accent-gold); }
+.accordion-item h3 { margin: 0; }
+.form-status { margin-top: var(--space-sm); font-weight: 600; }
+.site-footer h2 { color: var(--white); font-family: var(--font-body); font-size: var(--fs-base); text-transform: uppercase; letter-spacing: 0.04em; }
+.footer-links a, .accordion-trigger { min-height: 44px; }
+.footer-links a { display: inline-flex; align-items: center; }
+.map-frame iframe { width: 100%; }
+@media (max-width: 860px) {
+  .home-hero-grid, .ledger { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+}
+@media (max-width: 420px) {
+  .navbar-partner-line { max-width: 210px; }
+  .btn { white-space: normal; text-align: center; }
+}

@@ -1,57 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!--
-  KE358 LIKONI CDC WEBSITE
-  Phase 1 of 3 — Awareness & Information
-  Built: 2025
-
-  PHASE ROADMAP:
-  Phase 1 (current): Static informational site. Forms via Formspree.
-                     Newsletter via Mailchimp embed. Donations routed externally.
-  Phase 2 (next):    Add payment gateway (Pesapal/Flutterwave/Stripe).
-                     Live newsletter automation. CMS for news hub.
-  Phase 3 (future):  Full-stack rebuild with user accounts, donor dashboards,
-                     child progress reports, and admin panel.
-
-  Sections marked PHASE 2: are ready for payment integration.
-  Sections marked PHASE 3: are ready for account/dashboard features.
-
-  Church Partner: Deliverance Church International - Likoni
-  Global Partner: Compassion International
-  Contact: info@ke358likoni.org
--->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#003B7A">
-<title>About KE358 Likoni CDC | 25 Years in Likoni</title>
-<link rel="canonical" href="https://www.ke358likoni.org/about.html">
-
-<!-- Open Graph / Facebook -->
+<title>About | KE358 Likoni CDC</title>
+<meta name="description" content="KE358 Likoni CDC is run by Deliverance Church International Likoni in partnership with Compassion International.">
+<link rel="canonical" href="https://ke-358-cdc-website.vercel.app/about.html">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://www.ke358likoni.org/about.html">
-<meta property="og:title" content="About KE358 Likoni CDC | 25 Years in Likoni">
-<meta property="og:description" content="KE358 Likoni CDC, a program of Deliverance Church International Likoni with Compassion International, has served children in Likoni, Mombasa for 25 years.">
-<!-- TODO: og-image-ke358.jpg must be 1200x630px. See assets/images/og-image-ke358.jpg -->
-<meta property="og:image" content="https://www.ke358likoni.org/assets/images/og-image-ke358.jpg">
+<meta property="og:url" content="https://ke-358-cdc-website.vercel.app/about.html">
+<meta property="og:title" content="About | KE358 Likoni CDC">
+<meta property="og:description" content="KE358 Likoni CDC is run by Deliverance Church International Likoni in partnership with Compassion International.">
+<meta property="og:image" content="https://ke-358-cdc-website.vercel.app/assets/images/og-image-ke358.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Children at KE358 Likoni CDC — Tumaini la Watoto, Hope of a Child">
+<meta property="og:image:alt" content="KE358 Likoni CDC, Tumaini la Watoto, Hope of a Child">
 <meta property="og:site_name" content="KE358 Likoni CDC">
 <meta property="og:locale" content="en_KE">
-
-<!-- Twitter / X Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:url" content="https://www.ke358likoni.org/about.html">
-<meta name="twitter:title" content="About KE358 Likoni CDC | 25 Years in Likoni">
-<meta name="twitter:description" content="KE358 Likoni CDC, a program of Deliverance Church International Likoni with Compassion International, has served children in Likoni, Mombasa for 25 years.">
-<meta name="twitter:image" content="https://www.ke358likoni.org/assets/images/og-image-ke358.jpg">
-<meta name="twitter:image:alt" content="Children at KE358 Likoni CDC — Tumaini la Watoto, Hope of a Child">
-
-<!-- WhatsApp and general link preview -->
-<meta name="description" content="KE358 Likoni CDC, a program of Deliverance Church International Likoni with Compassion International, has served children in Likoni, Mombasa for 25 years.">
-
-<link rel="icon" type="image/png" href="assets/images/favicon-ke358.png">
+<link rel="icon" type="image/svg+xml" href="assets/images/logo-ke358.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -63,29 +30,23 @@
 <header class="navbar" id="site-navbar">
   <div class="navbar-inner">
     <a href="index.html" class="navbar-brand">
-      <img src="assets/images/logo-ke358-likoni.png" alt="KE358 Likoni CDC logo" class="navbar-logo">
-      <div class="navbar-brand-text">
+      <img src="assets/images/logo-ke358.svg" alt="" class="navbar-logo" width="48" height="48">
+      <span class="navbar-brand-text">
         <span class="navbar-brand-title">KE358 Likoni CDC</span>
-        <span class="navbar-partner-line">A program of Deliverance Church International - Likoni, in partnership with Compassion International</span>
-      </div>
+        <span class="navbar-partner-line">A program of Deliverance Church International Likoni, with Compassion International</span>
+      </span>
     </a>
     <nav class="navbar-links" aria-label="Primary">
       <a href="index.html">Home</a>
-      <a href="sponsor.html">Sponsor a Child</a>
-      <a href="donate.html">Donate</a>
-      <a href="involved.html">Get Involved</a>
-      <a href="news.html">News</a>
-      <a href="about.html" class="is-active" aria-current="page">About Us</a>
+      <a href="sponsor.html">Sponsor</a>
+      <a href="donate.html">Give</a>
+      <a href="involved.html">Get involved</a>
+      <a href="about.html" class="is-active" aria-current="page">About</a>
       <a href="contact.html">Contact</a>
     </nav>
     <div class="navbar-actions">
-      <div class="navbar-ctas">
-        <a href="sponsor.html" class="btn btn-primary">Sponsor a Child</a>
-        <a href="donate.html" class="btn btn-gold">Donate</a>
-      </div>
-      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="navbar-ctas"><a href="sponsor.html" class="btn btn-gold">Sponsor a child</a></div>
+      <button class="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
@@ -93,237 +54,99 @@
 <div class="mobile-scrim" id="mobile-scrim"></div>
 <div class="mobile-overlay" id="mobile-nav">
   <nav aria-label="Mobile">
-    <a href="index.html">Home</a>
-    <a href="sponsor.html">Sponsor a Child</a>
-    <a href="donate.html">Donate</a>
-    <a href="involved.html">Get Involved</a>
-    <a href="news.html">News</a>
-    <a href="about.html">About Us</a>
-    <a href="contact.html">Contact</a>
+      <a href="index.html">Home</a>
+      <a href="sponsor.html">Sponsor</a>
+      <a href="donate.html">Give</a>
+      <a href="involved.html">Get involved</a>
+      <a href="about.html" class="is-active" aria-current="page">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="safeguarding.html">Child safety</a>
   </nav>
-  <div class="navbar-ctas">
-    <a href="sponsor.html" class="btn btn-primary">Sponsor a Child</a>
-    <a href="donate.html" class="btn btn-gold">Donate</a>
-  </div>
 </div>
 
 <main id="main-content">
-
-  <!-- HERO -->
-  <section class="hero hero--mid" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('assets/images/about-church-likoni.jpg');">
-    <div class="hero-inner">
-      <p class="hero-eyebrow">About Us</p>
-      <h1>25 Years of Transforming Lives in Likoni</h1>
-      <p class="hero-body">A program of Deliverance Church International - Likoni, in partnership with Compassion International.</p>
-    </div>
-  </section>
-
-  <!-- OUR STORY -->
-  <section>
-    <div class="container reveal" style="max-width:760px;">
-      <p class="eyebrow">Our Story</p>
-      <h2>How KE358 Began</h2>
-      <p>KE358 Likoni CDC is not a standalone charity — it is a ministry of Deliverance Church International - Likoni, born out of the church's conviction that caring for children is central to the Gospel. From the beginning, the vision was simple: no child in Likoni should be left without food, an education, or someone to pray with them.</p>
-      <p>Twenty-five years later, that vision has grown into a center that walks daily with 250 children and their families, offering tutoring, health checkups, meals, and spiritual mentorship. Generations of Likoni families have passed through KE358's gates, and many of today's volunteers and staff are graduates of the very program they now serve.</p>
-      <p>In 2001, Deliverance Church International - Likoni entered into partnership with Compassion International. This partnership did not change who leads the program — the church still leads, and the community still owns the mission — but it equipped the local church with the resources, training, and global support needed to serve children more fully and more faithfully.</p>
-    </div>
-  </section>
-
-  <!-- OUR CHURCH PARTNER -->
-  <section style="background: var(--soft-grey);">
-    <div class="container split reveal">
-      <div class="split-content">
-        <p class="eyebrow">Church Partner</p>
-        <h2>Rooted in Deliverance Church International - Likoni</h2>
-        <p class="lede">KE358 Likoni CDC was founded by, and continues to operate under, the leadership of Deliverance Church International - Likoni. The church's pastoral vision drives every program decision — from the curriculum taught to the way children are cared for.</p>
-        <p style="font-size:var(--fs-sm); color:rgba(26,26,46,0.72);">Church leaders sit on the center's oversight team, staff are discipled within the church community, and every child at KE358 is welcomed into the wider church family — regardless of which faith background they come from.</p>
-      </div>
-      <div class="split-media">
-        <img src="assets/images/about-church-likoni.jpg" alt="The sanctuary of Deliverance Church International - Likoni, home of KE358 Likoni CDC">
-      </div>
-    </div>
-  </section>
-
-  <!-- COMPASSION PARTNERSHIP -->
-  <section>
-    <div class="container split reverse reveal">
-      <div class="split-media">
-        <img src="assets/images/about-compassion-partnership.jpg" alt="KE358 Likoni CDC staff reviewing program materials provided through the Compassion International partnership">
-      </div>
-      <div class="split-content">
-        <p class="eyebrow">Global Partner</p>
-        <h2>Empowered by a Global Partnership</h2>
-        <p class="lede">Compassion International brings decades of global child development experience, a proven child sponsorship infrastructure, program standards, and rigorous financial accountability to KE358 Likoni CDC.</p>
-        <p style="font-size:var(--fs-sm); color:rgba(26,26,46,0.72); margin-bottom:var(--space-md);">What Compassion does not do is lead. That role belongs to Deliverance Church International - Likoni and the Likoni community it serves. Compassion equips; the local church leads.</p>
-        <a href="https://www.compassion.com" class="text-link" target="_blank" rel="noopener">Learn more at compassion.com &rarr;</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- OUR PROGRAMS -->
-  <section style="background: var(--soft-grey);">
+  <section class="page-head">
     <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Our Programs</p>
-        <h2>Four Pillars of Holistic Care</h2>
-      </div>
-
-      <div class="program-row reveal">
-        <div class="split-media"><img src="assets/images/impact-education.jpg" alt="A KE358 Likoni CDC tutor helping a child with schoolwork"></div>
-        <div>
-          <h3>Education</h3>
-          <p style="font-size:var(--fs-sm); color:rgba(26,26,46,0.72);">Tutoring, literacy support, and school supplies help every KE358 child stay in school and succeed academically.</p>
-        </div>
-      </div>
-
-      <div class="program-row reveal">
-        <div class="split-media"><img src="assets/images/impact-health.jpg" alt="A health worker conducting a checkup on a child at KE358 Likoni CDC"></div>
-        <div>
-          <h3>Health &amp; Nutrition</h3>
-          <p style="font-size:var(--fs-sm); color:rgba(26,26,46,0.72);">Monthly health checkups, nutritious meals, and clean water keep children healthy and ready to learn.</p>
-        </div>
-      </div>
-
-      <div class="program-row reveal">
-        <div class="split-media"><img src="assets/images/impact-spiritual.jpg" alt="Children in a Bible study session at Deliverance Church International - Likoni"></div>
-        <div>
-          <h3>Spiritual Development</h3>
-          <p style="font-size:var(--fs-sm); color:rgba(26,26,46,0.72);">Bible teaching, discipleship, and prayer rooted in Deliverance Church International - Likoni shape children's faith.</p>
-        </div>
-      </div>
-
-      <div class="program-row reveal">
-        <div class="split-media"><img src="assets/images/cdc-compound-exterior.jpg" alt="Children playing together in the KE358 Likoni CDC compound"></div>
-        <div>
-          <h3>Social &amp; Emotional Growth</h3>
-          <p style="font-size:var(--fs-sm); color:rgba(26,26,46,0.72);">Life skills training, counseling support, and safe spaces help children grow in confidence and character.</p>
-        </div>
-      </div>
+      <p class="hero-eyebrow">About</p>
+      <h1>A church caring for the children of its community</h1>
+      <p>KE358 Likoni CDC is a ministry of Deliverance Church International Likoni, run in partnership with Compassion International.</p>
     </div>
   </section>
-
-  <!-- OUR TEAM -->
-  <!-- PHASE 3: Team section will be managed through the admin dashboard -->
   <section>
     <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Our Team</p>
-        <h2>The People Behind KE358</h2>
-      </div>
-      <div class="team-grid reveal">
-        <div class="team-card">
-          <div class="team-photo"><img src="assets/images/about-team-director.jpg" alt="Portrait of Rev. Kioko and Pst. Mary, Project Patron at KE358 Likoni CDC"></div>
-          <h4>Rev. Kioko and Pst. Mary</h4>
-          <p class="team-role">Project Patron</p>
-        </div>
-        <div class="team-card">
-          <div class="team-photo"><img src="assets/images/about-team-group.jpg" alt="Portrait of Colleta, Program Director at KE358 Likoni CDC"></div>
-          <h4>Colleta</h4>
-          <p class="team-role">Program Director</p>
-        </div>
-        <div class="team-card">
-          <div class="team-photo"><img src="assets/images/about-team-group.jpg" alt="Portrait of Francisca, Program Accountant at KE358 Likoni CDC"></div>
-          <h4>Francisca</h4>
-          <p class="team-role">Program Accountant</p>
-        </div>
-        <div class="team-card">
-          <div class="team-photo"><img src="assets/images/about-team-group.jpg" alt="Portrait of Fidelis, Program Health Worker at KE358 Likoni CDC"></div>
-          <h4>Fidelis</h4>
-          <p class="team-role">Program Health Worker</p>
+      <div class="ledger">
+        <div class="ledger-head"><p class="eyebrow">Our story</p><h2>Why the centre exists</h2></div>
+        <div class="ledger-body">
+<p>Caring for children is part of how the church lives out the Gospel. The centre walks with children and their families through learning, health, faith and life skills, so that each child has a fair chance to grow.</p>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- BY THE NUMBERS -->
-  <section style="background: var(--soft-grey);">
+  <section class="tint">
     <div class="container">
-      <div class="numbers-strip reveal">
-        <div>
-          <div class="stat-number">25</div>
-          <div class="stat-label">Years Active</div>
-        </div>
-        <div>
-          <div class="stat-number">250</div>
-          <div class="stat-label">Children Currently Enrolled</div>
-        </div>
-        <div>
-          <div class="stat-number">1</div>
-          <div class="stat-label">Church Partner — Deliverance Church International - Likoni</div>
-        </div>
-        <div>
-          <div class="stat-number">1</div>
-          <div class="stat-label">Global Partner — Compassion International</div>
-        </div>
-        <div>
-          <div class="stat-number">4</div>
-          <div class="stat-label">Program Areas</div>
+      <div class="ledger">
+        <div class="ledger-head"><p class="eyebrow">Who does what</p><h2>Church first, partner alongside</h2></div>
+        <div class="ledger-body">
+<h3>Deliverance Church International Likoni</h3>
+<p>Owns and leads the programme, employs and guides the people who serve in it, and answers to the community.</p>
+<h3>Compassion International</h3>
+<p>Partners with the church by providing sponsorship, programme standards, training and financial accountability.</p>
+<p><a class="text-link" href="https://www.compassion.com" target="_blank" rel="noopener">compassion.com</a></p>
         </div>
       </div>
     </div>
   </section>
-
+  <section>
+    <div class="container">
+      <div class="ledger">
+        <div class="ledger-head"><p class="eyebrow">People</p><h2>Who serves here</h2></div>
+        <div class="ledger-body">
+<ul class="people"><li><strong>Rev. Kioko and Pst. Mary</strong><span>Project Patrons</span></li><li><strong>Colleta</strong><span>Program Director</span></li><li><strong>Francisca</strong><span>Program Accountant</span></li><li><strong>Fidelis</strong><span>Program Health Worker</span></li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-about">
       <div class="footer-logo">
-        <img src="assets/images/logo-ke358-likoni.png" alt="KE358 Likoni CDC logo">
+        <img src="assets/images/logo-ke358.svg" alt="" width="44" height="44">
         <span class="footer-brand-title">KE358 Likoni CDC</span>
       </div>
-      <p>KE358 Likoni CDC is a child development program of Deliverance Church International - Likoni, running in partnership with Compassion International. For 25 years, we have walked alongside children and families in Likoni — <span class="swahili">Tumaini la Watoto</span>.</p>
-      <div class="footer-social" aria-label="Social media links">
-        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M13.5 21v-8h2.7l.4-3.3h-3V7.6c0-.9.3-1.6 1.7-1.6h1.5V3.1C15.9 3 14.9 3 13.8 3 11.4 3 9.8 4.4 9.8 7v2.7H7v3.3h2.8V21h3.7Z"/></svg></a>
-        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="18" height="18"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
-        <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.7 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.2-3.6-.8-3-1.2-5-4.2-5.1-4.4-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.3.8-.3h.6c.2 0 .5 0 .7.6.3.7.9 2.3 1 2.5.1.2.2.4 0 .6-.1.2-.2.4-.4.6l-.5.6c-.2.2-.4.4-.2.7.2.4.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.2.5.1.7-.1l.9-1c.3-.3.5-.3.8-.2l2.1 1c.2.1.4.2.5.3.1.2.1.9-.2 1.6Z"/></svg></a>
-        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M22 12s0-3.1-.4-4.6c-.2-.9-.9-1.5-1.7-1.8C18.3 5 12 5 12 5s-6.3 0-7.9.6c-.9.2-1.6.9-1.7 1.8C2 8.9 2 12 2 12s0 3.1.4 4.6c.2.9.9 1.5 1.7 1.8C5.7 19 12 19 12 19s6.3 0 7.9-.6c.9-.2 1.6-.9 1.7-1.8.4-1.5.4-4.6.4-4.6ZM10 15V9l5 3-5 3Z"/></svg></a>
-      </div>
+      <p>A child development program of Deliverance Church International Likoni, running in partnership with Compassion International. <span class="swahili">Tumaini la Watoto</span>.</p>
+      <div class="footer-social" data-social hidden></div>
     </div>
     <div class="footer-links-col">
-      <h4>Quick Links</h4>
+      <h2>Find your way</h2>
       <ul class="footer-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="sponsor.html">Sponsor a Child</a></li>
-        <li><a href="donate.html">Donate</a></li>
-        <li><a href="involved.html">Get Involved</a></li>
-        <li><a href="news.html">News</a></li>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="sponsor.html">Sponsor a child</a></li>
+        <li><a href="donate.html">Give</a></li>
+        <li><a href="involved.html#partner">Partner as an organisation</a></li>
+        <li><a href="involved.html#volunteer">Volunteer</a></li>
+        <li><a href="contact.html#families">Parents and caregivers</a></li>
+        <li><a href="safeguarding.html">Worried about a child?</a></li>
+        <li><a href="privacy.html">Your privacy</a></li>
       </ul>
     </div>
     <div class="footer-contact-col">
-      <h4>Contact Info</h4>
+      <h2>Reach us</h2>
       <ul class="footer-links">
-        <li>Deliverance Church International - Likoni, Likoni, Mombasa County, Kenya</li>
-        <li>+254 700 000 000</li>
-        <li>info@ke358likoni.org</li>
+        <li>Deliverance Church International Likoni, Likoni, Mombasa County, Kenya</li>
+        <li data-show="phone" hidden><a data-link="phone"></a></li>
+        <li data-show="email" hidden><a data-link="email"></a></li>
+        <li data-show="whatsapp" hidden><a data-link="whatsapp">WhatsApp us</a></li>
       </ul>
-      <!-- PHASE 2: Replace Mailchimp embed with automated sequence and segmentation -->
-      <div class="footer-newsletter" style="margin-top:1.5rem;">
-        <h4>Newsletter</h4>
-        <form class="newsletter-form" action="https://mailchimp.com/YOUR_MAILCHIMP_ENDPOINT" method="post" target="_blank" novalidate>
-          <label class="visually-hidden" for="footer-first-name">First name</label>
-          <input type="text" id="footer-first-name" name="FNAME" placeholder="First name" required>
-          <label class="visually-hidden" for="footer-email">Email</label>
-          <input type="email" id="footer-email" name="EMAIL" placeholder="Email address" required>
-          <button type="submit" class="btn btn-gold">Subscribe</button>
-        </form>
-      </div>
     </div>
   </div>
-  <div class="container trust-badges">
-    <span class="trust-badge">Compassion International Partner</span>
-    <span class="trust-badge">25 Years of Service</span>
-    <span class="trust-badge">250 Children Served</span>
-  </div>
   <div class="container footer-bottom">
-    <span>&copy; <span data-copyright-year>2025</span> KE358 Likoni CDC</span>
-    <span>A Program of Deliverance Church International - Likoni</span>
-    <span>In Partnership with Compassion International</span>
+    <span>&copy; <span data-copyright-year>2026</span> KE358 Likoni CDC</span>
+    <span>A program of Deliverance Church International Likoni, in partnership with Compassion International</span>
   </div>
 </footer>
 
+<script src="js/config.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>
