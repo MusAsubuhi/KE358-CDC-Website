@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var kind = el.dataset.link, v = cfg[kind];
     if (!v) return;
     if (kind === 'email') { el.href = 'mailto:' + v; el.textContent = v; }
-    if (kind === 'phone') { el.href = 'tel:' + v.replace(/\s/g, ''); el.textContent = v; }
+    if (kind === 'phone' || kind === 'childSafetyPhone') { el.href = 'tel:' + v.replace(/\s/g, ''); el.textContent = v; }
     if (kind === 'whatsapp') { el.href = 'https://wa.me/' + v; }
   });
   all('[data-social]').forEach(function (box) {

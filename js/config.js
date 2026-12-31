@@ -8,6 +8,7 @@ window.KE358 = {
   phone: '',          // e.g. '+254 7xx xxx xxx'
   whatsapp: '',       // digits only, with country code
   officeHours: '',
+  childSafetyPhone: '', // the child protection officer's number, once the policy is approved
   mpesaPaybill: '',   // the church enters this once confirmed
   mpesaAccount: '',
   formEndpoint: '',   // https URL that accepts a JSON POST (see docs/launch-plan.md)
